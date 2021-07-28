@@ -1,15 +1,15 @@
-<kbd> <img align="right" src="images/icons/{{ id }}_icon.png" width="64" height="64" /> </kbd>
+<kbd style="float:right"> <img src="images/icons/{{ id }}_icon.png" width="64" height="64" /> </kbd>
 
 ### __{{ bp.General.UnitName | upper }}__ - {{ bp.Description }}
 
 <details>
 {%- set allow=['AEON','UEF','CYBRAN','SERAPHIM','TECH1','TECH2','TECH3','TECHEXP','EXPERIMENTAL','NAVAL','AMPHIBIOUS','HOVER','LAND','AIR','HIGHALTAIR','BUILTBYCOMMANDER','BUILTBYTIER2COMMANDER','BUILTBYTIER3COMMANDER','BUILTBYTIER1FACTORY','BUILTBYTIER2FACTORY','BUILTBYTIER3FACTORY','BUILTBYTIER1ENGINEER','BUILTBYTIER2ENGINEER','BUILTBYTIER3ENGINEER','BUILTBYTIER1FIELD','BUILTBYTIER2FIELD','BUILTBYTIER3FIELD'] %}
-    <summary>Display categories</summary>
-    {%- for category in bp.Categories %}
-        {%- if category in allow %}
-        - {{ category }}
-        {%- endif %}
-    {%- endfor %}
+<summary>Display categories</summary>
+{%- for category in bp.Categories %}
+{%- if category in allow %}
+- {{ category }}
+{%- endif %}
+{%- endfor %}
 </details>
 
 | Economy   | |
