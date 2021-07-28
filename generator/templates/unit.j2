@@ -22,9 +22,13 @@
 
 | Weapon | Role | Type | Range | Damage |
 |--------|------|------|-------|--------|
+
+
+```
 {%- for weapon in bp.Weapons %}
-| {{ weapon.DisplayName }} | x | x | x | x |
+{{ weapon }}
 {%- endfor %}
+```
 
 
 Categories :
