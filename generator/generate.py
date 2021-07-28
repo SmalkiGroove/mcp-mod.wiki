@@ -45,9 +45,12 @@ def render_unit(name):
 def convert_icon(name):
     icon_file = os.path.join(mod_folder, "textures/ui/common/icons/units/{}_icon.dds".format(name))
     target_file = os.path.join(doc_path, "images/{}_icon.png".format(name))
-    with Image.open(icon_file) as dds_icon:
-        dds_icon.thumbnail(icon_size)
-        dds_icon.save(target_file)
+    try:
+        with Image.open(icon_file) as dds_icon:
+            dds_icon.thumbnail(icon_size)
+            dds_icon.save(target_file)
+    except:
+        pass
 
 #############
 # Main script
