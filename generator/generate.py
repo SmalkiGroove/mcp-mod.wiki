@@ -36,7 +36,7 @@ def render_unit(name):
     except SyntaxError as err:
         print(unit_content)
         sys.exit("Failed to serialize blueprint from unit {}\nError : {}".format(name, err))
-    unit_md = units_tpl.render(bp=unit_bp)
+    unit_md = units_tpl.render(id=name,bp=unit_bp)
     unit_doc = open(os.path.join(doc_path, "units/{}.md".format(name)), 'w')
     unit_doc.write(unit_md)
     unit_doc.close()
