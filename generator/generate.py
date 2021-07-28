@@ -15,7 +15,8 @@ units_tpl = jinja.get_template("unit.j2")
 
 # DOC : This function transforms a blueprint into a python dictionnary
 def format_bp(content):
-    content = re.sub(r"(--|#).*", "", content)                                  # remove commented lines
+    content = re.sub(r"(--|#).*", "", content)                              # remove commented lines
+    content = re.sub(r"<LOC[^>]+>", "", content)                            # remove LOC balises
     content = re.sub(r"[A-Za-z_-]+[ ]*{" , r"{", content)                   # remove 'UnitBlueprint', 'Sound', that break the dict format
     content = re.sub(r"([A-Za-z0-9_-]+)[ ]*=" , r"'\1' :", content)         # quote keys and colon separator => "Damage = 100" becomes "'Damage' : 100"
     content = re.sub(r"({|})(,)?([\s]*){", r"\1\2\3'a':{", content)         # add keys before sets of sets otherwise it is not serializable
@@ -32,7 +33,7 @@ def render_unit(name):
     except SyntaxError as err:
         print(unit_content)
         sys.exit("Failed to serialize blueprint from unit {}\nError : {}".format(name, err))
-    unit_md = units_tpl.render(id=name,bp=unit_bp)
+    unit_md = units_tpl.render(bp=unit_bp)
     unit_doc = open(os.path.join(doc_path, "units/{}.md".format(name)), 'w')
     unit_doc.write(unit_md)
     unit_doc.close()
