@@ -1,11 +1,14 @@
-import sys, os, re
+import os, sys, re
+# Non-native libraries below. Run 'pip install --upgrade pip' then 'pip install jinja2 pillow'.
 from jinja2 import Environment, FileSystemLoader
+from PIL import Image
 
 # Paths definitions #############################
 mod_info = 'C:\\Users\\chape\\Documents\\My Games\\Gas Powered Games\\Supreme Commander Forged Alliance\\mods\\MCP\\mod_info.lua'
 mod_folder = os.path.dirname(mod_info)
 current_path = os.path.dirname(os.path.abspath(__file__))
 doc_path = os.path.dirname(current_path)
+icon_size = (64,64)
 #################################################
 
 # Setup jinja environment #######################
@@ -38,6 +41,13 @@ def render_unit(name):
     unit_doc.write(unit_md)
     unit_doc.close()
 
+# DOC : This function generates units icons as png
+def convert_icon(name):
+    icon_file = os.path.join(mod_folder, "textures/ui/common/icons/units/{}_icon.dds".format(name))
+    target_file = os.path.join(doc_path, "images/{}_icon.png".format(name))
+    with Image.open(icon_file) as dds_icon:
+        dds_icon.thumbnail(icon_size)
+        dds_icon.save(target_file)
 
 #############
 # Main script
@@ -45,5 +55,6 @@ units = os.listdir(os.path.join(mod_folder, "units"))
 for unit in units:
     print("Render unit doc : " + unit)
     render_unit(unit)
+    convert_icon(unit)
 
 print("All done !")
