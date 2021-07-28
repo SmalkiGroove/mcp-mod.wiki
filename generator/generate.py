@@ -68,7 +68,7 @@ units = os.listdir(os.path.join(mod_folder, "units"))
 for unit in units:
     print("Render unit doc : " + unit)
     render_unit(unit)
-    convert_icon(unit)
+    # convert_icon(unit)
 # convert_straticons()
 
 print("All done !")
