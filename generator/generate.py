@@ -44,13 +44,23 @@ def render_unit(name):
 # DOC : This function generates units icons as png
 def convert_icon(name):
     icon_file = os.path.join(mod_folder, "textures/ui/common/icons/units/{}_icon.dds".format(name))
-    target_file = os.path.join(doc_path, "images/{}_icon.png".format(name))
+    target_file = os.path.join(doc_path, "images/icons/{}_icon.png".format(name))
     try:
         with Image.open(icon_file) as dds_icon:
             dds_icon.thumbnail(icon_size)
             dds_icon.save(target_file)
     except:
         pass
+
+def convert_straticons():
+    dds_path = os.path.join(doc_path, "images/straticons/dds")
+    for icon in os.listdir(dds_path):
+        try:
+            with Image.open("{}/{}".format(dds_path,icon)) as dds_icon:
+                dds_icon.save("{}/../{}".format(dds_path,icon).replace("dds","png"))
+        except:
+            pass
+
 
 #############
 # Main script
@@ -59,5 +69,6 @@ for unit in units:
     print("Render unit doc : " + unit)
     render_unit(unit)
     convert_icon(unit)
+# convert_straticons()
 
 print("All done !")
