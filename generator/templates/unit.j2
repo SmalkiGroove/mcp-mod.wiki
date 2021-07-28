@@ -1,16 +1,12 @@
-<img align="right" src="images/icons/{{ id }}_icon.png" style="border: 3px solid black" />
+<kdb><img align="right" src="images/icons/{{ id }}_icon.png" style="border: 3px solid black" /></kdb>
 
 ### __{{ bp.General.UnitName | upper }}__ - {{ bp.Description }}
 
 <details>
     <summary>Display categories</summary>
-
-    ```
     {%- for category in bp.Categories %}
     {{ category }}
     {%- endfor %}
-    ```
-
 </details>
 
 | Economy   | |
