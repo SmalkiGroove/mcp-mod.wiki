@@ -1,9 +1,8 @@
-# {{ bp.General.UnitName }}
 
 <table>
     <tr>
     <th> <kbd> <img src="images/icons/{{ id }}_icon.png" width="64" height="64" /> </kbd> </th>
-    <th> <h3> Tech {{ id[4] }} {{ bp.Description }} </h3> </th>
+    <th> <h3> <b> {{ bp.General.UnitName }} </b> : Tech {{ id[4] }} {{ bp.Description }} </h3> </th>
     </tr>
 </table>
 
@@ -20,6 +19,13 @@
 | Armor   | {{ bp.Defense.ArmorType }} |
 | Regen   | {{ bp.Defense.RegenRate }}{% if bp.Veteran is defined %}/{{ bp.Veteran.Level1 }}/{{ bp.Veteran.Level2 }}/{{ bp.Veteran.Level3 }}/{{ bp.Veteran.Level4 }}/{{ bp.Veteran.Level5 }}{% endif %} |
 | Shield  | {% if bp.Defense.Shield is defined %}{{ bp.Defense.Shield.ShieldMaxHealth }}{% else %}No{% endif %} |
+
+| Weapon | Role | Type | Range | Damage |
+|--------|------|------|-------|--------|
+{%- for weapon in bp.Weapons %}
+| {{ weapon.DisplayName }} | x | x | x | x |
+{%- endfor %}
+
 
 Categories :
 {%- set allow=['AEON','UEF','CYBRAN','SERAPHIM','TECH1','TECH2','TECH3','TECHEXP','EXPERIMENTAL','NAVAL','AMPHIBIOUS','HOVER','LAND','AIR','HIGHALTAIR','BUILTBYCOMMANDER','BUILTBYTIER2COMMANDER','BUILTBYTIER3COMMANDER','BUILTBYTIER1FACTORY','BUILTBYTIER2FACTORY','BUILTBYTIER3FACTORY','BUILTBYTIER1ENGINEER','BUILTBYTIER2ENGINEER','BUILTBYTIER3ENGINEER','BUILTBYTIER1FIELD','BUILTBYTIER2FIELD','BUILTBYTIER3FIELD'] %}
