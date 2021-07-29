@@ -17,13 +17,14 @@
 |---------|-|
 | Health  | {{ bp.Defense.Health }} |
 | Armor   | {{ bp.Defense.ArmorType }} |
-| Regen   | {{ bp.Defense.RegenRate }}{% if bp.Veteran is defined %}/{{ bp.Veteran.Level1 }}/{{ bp.Veteran.Level2 }}/{{ bp.Veteran.Level3 }}/{{ bp.Veteran.Level4 }}/{{ bp.Veteran.Level5 }}{% endif %} |
+| Regen   | {{ bp.Defense.RegenRate | default('0') }}{% if bp.Veteran is defined %}/{{ bp.Veteran.Level1 }}/{{ bp.Veteran.Level2 }}/{{ bp.Veteran.Level3 }}/{{ bp.Veteran.Level4 }}/{{ bp.Veteran.Level5 }}{% endif %} |
 | Shield  | {% if bp.Defense.Shield is defined %}{{ bp.Defense.Shield.ShieldMaxHealth }}{% else %}No{% endif %} |
 
-| Weapon | Role | Type | Range | Damage |
+| Weapon | Category | Type | Range | Damage |
 |--------|------|------|-------|--------|
 {%- for weapon in bp.Weapon %}
-| {{ weapon.DisplayName }} | x | x | x | x |
+{%- if weapon.MuzzleSalvoSize and weapon.RackSalvoSize and (weapon.MuzzleSalvoSize * weapon.RackSalvoSize > 1) %} {%- set weapontype = "Salvo" %} {%- elif weapon.BeamCollisionDelay %} {%- set weapontype = "Beam" %} {%- else %} {%- set weapontype = "Normal" %} {%- endif %}
+| {{ weapon.DisplayName }} | {{ (weapon.RangeCategory | default('Explosion')).replace('UWRC_','') }} | {{ weapontype }} | {{ weapon.MaxRadius }} | {{ weapon.Damage }} |
 {%- endfor %}
 
 
