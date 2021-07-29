@@ -20,7 +20,7 @@
 | Regen   | {{ bp.Defense.RegenRate | default('0') }}{% if bp.Veteran is defined %}/{{ bp.Veteran.Level1 }}/{{ bp.Veteran.Level2 }}/{{ bp.Veteran.Level3 }}/{{ bp.Veteran.Level4 }}/{{ bp.Veteran.Level5 }}{% endif %} |
 | Shield  | {% if bp.Defense.Shield is defined %}{{ bp.Defense.Shield.ShieldMaxHealth }}{% else %}No{% endif %} |
 
-{%- if bp.Weapon %}
+{% if bp.Weapon %}
 | Weapon | Category | Type | Range | Damage | Rate of fire |
 |--------|------|------|-------|--------|-|
 {%- endif %}
