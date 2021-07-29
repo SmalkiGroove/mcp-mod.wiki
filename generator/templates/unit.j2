@@ -7,11 +7,11 @@
 </table>
 
 
-| Economy   | |
-|-----------|-|
-| Mass      | {{ bp.Economy.BuildCostMass }} |
-| Energy    | {{ bp.Economy.BuildCostEnergy }} |
-| BuildTime | {{ bp.Economy.BuildTime }} |
+| Economy     | |
+|-------------|-|
+| Mass Cost   | {{ bp.Economy.BuildCostMass }} |
+| Energy Cost | {{ bp.Economy.BuildCostEnergy }} |
+| Build Time  | {{ bp.Economy.BuildTime }} |
 
 | Defense | |
 |---------|-|
@@ -20,8 +20,10 @@
 | Regen   | {{ bp.Defense.RegenRate | default('0') }}{% if bp.Veteran is defined %}/{{ bp.Veteran.Level1 }}/{{ bp.Veteran.Level2 }}/{{ bp.Veteran.Level3 }}/{{ bp.Veteran.Level4 }}/{{ bp.Veteran.Level5 }}{% endif %} |
 | Shield  | {% if bp.Defense.Shield is defined %}{{ bp.Defense.Shield.ShieldMaxHealth }}{% else %}No{% endif %} |
 
+{%- if bp.Weapon %}
 | Weapon | Category | Type | Range | Damage | Rate of fire |
 |--------|------|------|-------|--------|-|
+{%- endif %}
 {%- for weapon in bp.Weapon %}
 {%- if weapon.MuzzleSalvoSize and weapon.RackSalvoSize and (weapon.MuzzleSalvoSize * weapon.RackSalvoSize > 1) %} {%- set weapontype = "Salvo" %} {%- elif weapon.BeamCollisionDelay %} {%- set weapontype = "Beam" %} {%- else %} {%- set weapontype = "Normal" %} {%- endif %}
 | {{ weapon.DisplayName }} | {{ (weapon.RangeCategory | default('Explosion')).replace('UWRC_','') }} | {{ weapontype }} | {{ weapon.MaxRadius | default('None') }} | {{ weapon.Damage }} | {{ weapon.RateOfFire | default('Once') }} |
